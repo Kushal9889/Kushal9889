@@ -10,19 +10,19 @@
 </picture>
 
 <p align="center">
-  <img alt="Agents that cite their sources, and evals that gate every release. Retrieval measured, not guessed: precision@1 0.86, MRR 0.93. Upstream: vLLM #56846 and LlamaIndex #23053, under review. NVIDIA-Certified Professional: Agentic AI, Claude Certified Developer." src="assets/typing.svg" width="720">
+  <img alt="Agents that cite their sources, and evals that gate every release. Retrieval measured, not guessed: precision@1 0.86, MRR 0.93. Merged upstream: two fixes in FastMCP, #5978 and #5980. NVIDIA-Certified Professional: Agentic AI, Claude Certified Developer." src="assets/typing.svg" width="720">
 </p>
 
 <p align="center">
-  <a href="mailto:kushal7887pd@gmail.com"><img alt="available: Jan 2027 · F-1 OPT · STEM OPT eligible" src="https://img.shields.io/badge/available-Jan%202027%20·%20F--1%20OPT%20·%20STEM%20OPT%20eligible-0f766e?style=flat-square"></a>
-  <a href="https://www.google.com/maps/place/Boston,+MA"><img alt="based in: Boston, MA" src="https://img.shields.io/badge/based%20in-Boston,%20MA-3b5bdb?style=flat-square"></a>
+  <a href="mailto:kushal7887pd@gmail.com"><img alt="available: Feb 11, 2027 · F-1 OPT · STEM OPT eligible" src="https://img.shields.io/badge/available-Feb%2011,%202027%20·%20F--1%20OPT%20·%20STEM%20OPT%20eligible-0f766e?style=flat-square"></a>
+  <a href="https://www.google.com/maps/place/San+Jose,+CA"><img alt="location: San Jose, CA, open to relocation" src="https://img.shields.io/badge/location-San%20Jose,%20CA%20·%20open%20to%20relocation-3b5bdb?style=flat-square"></a>
   <a href="https://kushal-portfolio-223.netlify.app"><img alt="portfolio: live agent" src="https://img.shields.io/badge/portfolio-live%20agent-24292f?style=flat-square&logo=netlify"></a>
   <a href="https://www.linkedin.com/in/kushal-gaddamwar"><img alt="LinkedIn: kushal-gaddamwar" src="https://img.shields.io/badge/LinkedIn-kushal--gaddamwar-0a66c2?style=flat-square"></a>
   <a href="https://orcid.org/0009-0009-9318-1616"><img alt="ORCID: 0009-0009-9318-1616" src="https://img.shields.io/badge/ORCID-0009--0009--9318--1616-a6ce39?style=flat-square&logo=orcid"></a>
 </p>
 
 **I build multi-agent systems and the retrieval that keeps them honest.**
-AI Engineer at **Boston University's Questrom Computational Lab** and Lead Backend Engineer at the **Questrom Center for Action Learning**. M.S. in Computer Science, graduating December 2026. **NVIDIA-Certified Professional: Agentic AI** and **Claude Certified Developer**. First author on an IEEE paper in automated program repair. Available January 2027 (F-1 OPT, STEM OPT eligible).
+AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with two merged fixes in **FastMCP**. M.S. in Computer Science, graduating December 2026. **NVIDIA-Certified Professional: Agentic AI** and **Claude Certified Developer**. First author on an IEEE paper in automated program repair. Available February 11, 2027 (F-1 OPT, STEM OPT eligible).
 
 <p align="center"><sub>
 <a href="#features-and-characteristics">features</a> · <a href="#experience">experience</a> · <a href="#open-source">open source</a> · <a href="#selected-work">selected work</a> · <a href="#publications">publications</a> · <a href="#certifications">certifications</a> · <a href="#stack">stack</a> · <a href="#where-this-breaks">where this breaks</a> · <a href="#contact">contact</a>
@@ -39,12 +39,12 @@ AI Engineer at **Boston University's Questrom Computational Lab** and Lead Backe
 <img align="right" width="360" src="assets/kg1.webp" alt="A rotating 3D chip package marked KG-1, Agent Infra: the infrastructure these features run on">
 
 **Features**
-- **Agents in production:** a 14-tool LangGraph agent on Azure OpenAI for the enterprise client Sikich.
+- **Client agents:** a 14-tool LangGraph agent on Azure OpenAI for a consulting client; tool-calling accuracy raised from 56% to 93%.
 - **Measured retrieval:** hybrid BM25 + vector search with Cohere re-ranking; precision@1 0.86, MRR 0.93.
 - **Evals as a release gate:** 16 agent evals run 5 times before every portfolio release.
-- **Agent infrastructure:** a Claude Code harness with least-privilege permissions, context-routing hooks, and CodeRabbit review linked to Linear through MCP.
+- **Agent infrastructure:** a Claude Code harness for a client: hooks that supply the right context, block unsafe writes and git commands, and keep agents away from secrets.
 - **Guardrails:** PII and entity redaction before retrieval; cited answers streamed over FastAPI SSE.
-- **Upstream:** open PRs to vLLM and LlamaIndex; a Deep Agents bug fixed by a maintainer from my report.
+- **Upstream:** two merged fixes in FastMCP ([#5978](https://github.com/PrefectHQ/fastmcp/pull/5978), [#5980](https://github.com/PrefectHQ/fastmcp/pull/5980)); an open PR to vLLM; a Deep Agents bug fixed by a maintainer from my report.
 
 **Add-ons:** NVIDIA-Certified Professional: Agentic AI · Claude Certified Developer
 
@@ -53,15 +53,15 @@ AI Engineer at **Boston University's Questrom Computational Lab** and Lead Backe
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg">
-  <img alt="0.86 precision@1 and 0.93 MRR on 35 scored queries; 1.16 s median latency; 14-tool enterprise agent; 91.4% paper accuracy vs 88.2% alone" src="assets/metrics-light.svg" width="100%">
+  <img alt="0.86 precision@1 and 0.93 MRR on 35 scored queries; 1.7 s median latency; 14-tool client agent; 91.4% paper accuracy vs 88.2% alone" src="assets/metrics-light.svg" width="100%">
 </picture>
 
 | Characteristic | Test condition | Check it |
 |---|---|---|
-| **0.86** precision@1, **0.93** MRR | portfolio retrieval agent, 35 scored queries | [kushal-portfolio-v2](https://github.com/Kushal9889/kushal-portfolio-v2) |
-| **1.16 s** median latency | live agent answers streamed over SSE | [live agent](https://kushal-portfolio-223.netlify.app) |
+| **0.86** precision@1, **0.93** MRR | portfolio retrieval agent, 35 scored queries, August 2026 | [kushal-portfolio-v2](https://github.com/Kushal9889/kushal-portfolio-v2) |
+| **1.7 s** median latency, **32 of 32** passed | live agent, 32 test questions, October 2026 | [live agent](https://kushal-portfolio-223.netlify.app) |
 | **16 evals x 5 runs** | eval suite that gates every portfolio release | `npm run test:evals` in the repo |
-| **14** tools | LangGraph agent for the enterprise client Sikich | work, private repository |
+| **14** tools | LangGraph agent for a consulting client | work, private repository |
 | **91.4%** vs 88.2% | transformer + GNN vs transformer alone | [IEEE paper](https://doi.org/10.1109/ICAICCIT64383.2024.10912101) |
 
 <picture>
@@ -75,14 +75,14 @@ AI Engineer at **Boston University's Questrom Computational Lab** and Lead Backe
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline-light.svg">
-  <img alt="Timeline from Growaza (Jan 2024) to graduation (Dec 2026) and availability (Jan 2027); current roles marked" src="assets/timeline-light.svg" width="100%">
+  <img alt="Timeline from Growaza (Jan 2024) to graduation (Dec 2026) and availability (Feb 11, 2027); current roles marked" src="assets/timeline-light.svg" width="100%">
 </picture>
 
-**Boston University, Questrom Center for Action Learning** · Lead Backend Engineer, August 2026 to present
-An agentic SDLC harness that holds Claude Code agents to the same gates as human engineers in a regulated client codebase: least-privilege permissions, context-routing hooks, CodeRabbit review linked to Linear through MCP, shipped as a plugin. A Django REST Framework and PostgreSQL backend with data-layer RBAC, revocable JWT, audit logs and an idempotent recurrence engine; CI fails when the API contract drifts from the React frontend.
+**Boston University, Questrom Consulting Lab** · AI Solution Engineer, August 2026 to present
+Built an agent harness for a client's Claude Code setup: hooks that supply the right context, block unsafe writes and git commands, and keep agents away from secrets. On the same client's field service platform (Django REST Framework, PostgreSQL, React), built the recurring-schedule engine, which creates one job per date with no duplicates and keeps staff edits; the import of old records, with a dry run, a log of every row and undo per batch; and role-based access control on every API endpoint, denying by default.
 
-**Boston University, Questrom Computational Lab** · AI Engineer, Graduate Researcher, May 2026 to present
-A production agentic RAG platform on Azure for the enterprise consulting client Sikich, owned from ingestion through deployment: a LangGraph agent exposing **14 tools** for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, LLM-as-a-Judge evaluation for hallucination rate, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph. Customer-facing requirements, demos and weekly knowledge transfer.
+**Boston University, Questrom Consulting Lab** · Research Assistant (AI Engineer), May 2026 to August 2026
+Raised tool-calling accuracy from 56% to 93% on a client's AI document assistant on Azure, and worked with the client from requirements to deployment, demoing features along the way. It is a LangGraph agent exposing **14 tools** for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, LLM-as-a-Judge evaluation for hallucination rate, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -90,13 +90,13 @@ A production agentic RAG platform on Azure for the enterprise consulting client 
   <img alt="Enterprise document agent pipeline: question, query rewrite, hybrid retrieval, Cohere re-rank, LangGraph agent with 14 tools, PII guardrails, cited answer over FastAPI SSE" src="assets/architecture-light.svg" width="100%">
 </picture>
 
-**Boston University** · Graduate Teaching Assistant, MET CS 664 Artificial Intelligence (about 40 graduate students), September 2026 to present
+**Boston University** · Graduate Teaching Assistant, MET CS 664 Artificial Intelligence (about 40 graduate students), September 2026 to December 2026
 
 **IMG Systems Pvt. Ltd.** · Software Engineering Intern, Remote, August 2024 to April 2025
-Extended a Python document-parsing pipeline on Apache Tika, raising extraction accuracy **20%** across more than **5,000** candidate profiles a month and cutting recruiter screening time **15%**. Pydantic structured-output validation against a JSON Schema reached **95% schema accuracy**. Containerised services on PostgreSQL and Redis with Docker trimmed REST latency **25%**.
+Built a FastAPI service where an LLM turns resumes into structured outputs and Pydantic rejects bad records.
 
 **Growaza Pvt. Ltd.** · Associate Software Engineer Intern, Remote, January to July 2024
-Cut API response time **30%** with in-memory caching and asynchronous request handling, lifting engagement **22%** for more than **1,000** daily active users. MySQL inventory dashboard tracking **2,000+** SKUs. JWT and role-based access control on AWS EC2 and S3.
+Built Node.js APIs with Redis caching and MySQL, and an inventory dashboard, for an online store.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
@@ -111,8 +111,9 @@ Status and star counts below are rewritten weekly from the GitHub API by [a work
 <!--START_OSS-->
 | Project | Contribution | Status | Stars |
 |---|---|---|---|
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | PR [#5978](https://github.com/PrefectHQ/fastmcp/pull/5978): sampling requests keep their tools when they pass through the proxy, from my report [#5977](https://github.com/PrefectHQ/fastmcp/issues/5977) | **PR, merged** <img alt="merged" src="https://img.shields.io/badge/merged-d9480f?style=flat-square"> | **29.2k** ★ |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | PR [#5980](https://github.com/PrefectHQ/fastmcp/pull/5980): web sign-in and payment steps (URL-mode elicitation) work through the proxy, from my report [#5979](https://github.com/PrefectHQ/fastmcp/issues/5979) | **PR, merged** <img alt="merged" src="https://img.shields.io/badge/merged-d9480f?style=flat-square"> | **29.2k** ★ |
 | [vLLM](https://github.com/vllm-project/vllm) | PR [#56846](https://github.com/vllm-project/vllm/pull/56846): pythonic tool parsers agree across streaming and non-streaming modes, from my report [#56840](https://github.com/vllm-project/vllm/issues/56840) | **PR, under review** <img alt="live status" src="https://img.shields.io/github/pulls/detail/state/vllm-project/vllm/56846?style=flat-square&label=live"> | **99.8k** ★ |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | PR [#23053](https://github.com/run-llama/llama_index/pull/23053): run-level `max_iterations` and `early_stopping_method` apply on a reused Context, from my report [#23051](https://github.com/run-llama/llama_index/issues/23051) | **PR, closed** <img alt="live status" src="https://img.shields.io/github/pulls/detail/state/run-llama/llama_index/23053?style=flat-square&label=live"> | **53.4k** ★ |
 | [LangChain Deep Agents](https://github.com/langchain-ai/deepagents) | issue [#4846](https://github.com/langchain-ai/deepagents/issues/4846): `CompositeBackend.ls("/")` swallowed default-backend errors; reproduction filed; maintainer fix [#4925](https://github.com/langchain-ai/deepagents/pull/4925) credits my report | **issue, fixed** <img alt="live status" src="https://img.shields.io/github/issues/detail/state/langchain-ai/deepagents/4846?style=flat-square&label=live"> | **32.3k** ★ |
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | issue [#3490](https://github.com/modelcontextprotocol/python-sdk/issues/3490): a rejected `connect_to_server` leaves its transport running | **issue, open** <img alt="live status" src="https://img.shields.io/github/issues/detail/state/modelcontextprotocol/python-sdk/3490?style=flat-square&label=live"> | **25.3k** ★ |
 <!--END_OSS-->
@@ -150,16 +151,11 @@ Status and star counts below are rewritten weekly from the GitHub API by [a work
   <img alt="Isometric stack: evals and guardrails on agents, agents on retrieval, retrieval on data and serving" src="assets/stack3d-light.svg" width="100%">
 </picture>
 
-**[BU Life AI](https://bulife-ai.netlify.app)** · [source](https://github.com/Kushal9889/BU-Life-AI)
-A campus assistant for Boston University students, live with real traffic. A LangGraph supervisor classifies intent and routes to one of **3 specialised ReAct agents**, each owning its own thread so concurrent users never share state. Retrieval fuses BM25 with **NV-Embed 1024-dimension** vectors over pgvector through an EnsembleRetriever. That routing decision is what cut **redundant LLM calls by 70%**.
-
-The trade-off worth asking about: orchestration complexity bought state isolation. One agent with a long prompt was simpler and mixed tool namespaces across housing, dining, and events until retrieval started contaminating.
-
 **[Contextual bug detection](https://github.com/Kushal9889/Deep-Learning-for-Contextual-Bug-Detection-and-Automated-Fixes-in-Software-Systems)** · IEEE ICAICCIT 2024, first author
 A transformer reads tokens and syntax; a graph network reads module dependencies; the two are concatenated and scored together. The combined model reached **91.4% accuracy** against 88.2% for the transformer alone. The graph branch scores lowest on its own at 85.7%, which is the point: structure without content cannot tell a correct function from a broken one.
 
 **[Agentic portfolio](https://kushal-portfolio-223.netlify.app)** · [source](https://github.com/Kushal9889/kushal-portfolio-v2)
-A LangGraph agent that answers questions about my work from a grounded fact file: BM25 fused with vector retrieval, answers streamed over SSE, **precision@1 0.86, MRR 0.93, 1.16 s median**. A facts gate fails the build when a corrected fact reappears, and 16 agent evals run 5 times before a release. Providers fail over in order, so an unset key degrades instead of erroring.
+A LangGraph agent that answers questions about my work from a grounded fact file: BM25 fused with vector retrieval, answers streamed over SSE, **precision@1 0.86, MRR 0.93; 32 of 32 test questions passed at a 1.7 s median (October 2026)**. A facts gate fails the build when a corrected fact reappears, and 16 agent evals run 5 times before a release. Providers fail over in order, so an unset key degrades instead of erroring.
 
 ```mermaid
 flowchart LR
@@ -195,8 +191,8 @@ mindmap
       Docker and CI/CD
       AWS and GCP
     Upstream
-      vLLM PR 56846
-      LlamaIndex PR 23053
+      FastMCP PRs 5978 and 5980, merged
+      vLLM PR 56846, open
       Deep Agents issue 4846
 ```
 
@@ -259,13 +255,6 @@ Both repositories carry a `CITATION.cff`, so GitHub's **Cite this repository** b
 Written because a profile that only lists strengths is not worth reading, and because these are the questions an interviewer asks anyway.
 
 <details>
-<summary><b>BU Life AI does not survive its own success.</b></summary>
-
-It runs on a Render free tier. The first thing to fail under load is CPU throttling and cold starts, then Neon connection limits. The fix is a paid tier with persistent workers and PgBouncer pooling. I have not needed it and have not pretended otherwise.
-
-</details>
-
-<details>
 <summary><b>The paper's method needs data most teams do not have.</b></summary>
 
 It depends on a large corpus of code annotated with bugs and their fixes, plus runtime metadata. Where that corpus is thin, accuracy degrades. Generalisation across languages is untested, and the paper says so.
@@ -287,7 +276,7 @@ Documents that were merely unusual got rejected alongside genuinely malformed on
 
 ## Contact
 
-**kushal7887pd@gmail.com** · [LinkedIn](https://www.linkedin.com/in/kushal-gaddamwar) · [portfolio](https://kushal-portfolio-223.netlify.app) · Boston, MA
+**kushal7887pd@gmail.com** · [LinkedIn](https://www.linkedin.com/in/kushal-gaddamwar) · [portfolio](https://kushal-portfolio-223.netlify.app) · San Jose, CA (open to relocation)
 
 If you are working on multi-agent coordination or agent evaluation, I would rather compare notes than network.
 
