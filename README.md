@@ -82,7 +82,7 @@ AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with tw
 Built an agent harness for a client's Claude Code setup: hooks that supply the right context, block unsafe writes and git commands, and keep agents away from secrets. On the same client's field service platform (Django REST Framework, PostgreSQL, React), built the recurring-schedule engine, which creates one job per date with no duplicates and keeps staff edits; the import of old records, with a dry run, a log of every row and undo per batch; and role-based access control on every API endpoint, denying by default.
 
 **Boston University, Questrom Consulting Lab** · Research Assistant (AI Engineer), May 2026 to August 2026
-Raised tool-calling accuracy from 56% to 93% on a client's AI document assistant on Azure, and worked with the client from requirements to deployment, demoing features along the way. It is a LangGraph agent exposing **14 tools** for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, LLM-as-a-Judge evaluation for hallucination rate, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph.
+Evaluated the output responses and raised tool-calling accuracy from 56% to 93% on a client's AI document assistant on Azure, and worked with the client from requirements to deployment, demoing features along the way. It is a LangGraph agent exposing **14 tools** for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
@@ -179,7 +179,6 @@ mindmap
       Cohere re-rank
       pgvector
     Evaluation
-      LLM-as-a-judge
       16 evals x 5 runs
       P@1 0.86 and MRR 0.93
     Backend
