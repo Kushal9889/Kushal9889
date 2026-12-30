@@ -39,7 +39,7 @@ AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with tw
 <img align="right" width="360" src="assets/kg1.webp" alt="A rotating 3D chip package marked KG-1, Agent Infra: the infrastructure these features run on">
 
 **Features**
-- **Client agents:** a 14-tool LangGraph agent on Azure OpenAI for a consulting client; tool-calling accuracy raised from 56% to 93%.
+- **Client agents:** a LangGraph agent on Azure OpenAI for a consulting client; tool-calling accuracy raised from 56% to 93%.
 - **Measured retrieval:** hybrid BM25 + vector search with Cohere re-ranking; precision@1 0.86, MRR 0.93.
 - **Evals as a release gate:** 16 agent evals run 5 times before every portfolio release.
 - **Agent infrastructure:** a Claude Code harness for a client: hooks that supply the right context, block unsafe writes and git commands, and keep agents away from secrets.
@@ -53,7 +53,7 @@ AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with tw
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg">
-  <img alt="0.86 precision@1 and 0.93 MRR on 35 scored queries; 1.7 s median latency; 14-tool client agent; 91.4% paper accuracy vs 88.2% alone" src="assets/metrics-light.svg" width="100%">
+  <img alt="0.86 precision@1 and 0.93 MRR on 35 scored queries; 1.7 s median latency; tool-calling accuracy raised from 56% to 93% on a client assistant; 91.4% paper accuracy vs 88.2% alone" src="assets/metrics-light.svg" width="100%">
 </picture>
 
 | Characteristic | Test condition | Check it |
@@ -61,7 +61,7 @@ AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with tw
 | **0.86** precision@1, **0.93** MRR | portfolio retrieval agent, 35 scored queries, August 2026 | [kushal-portfolio-v2](https://github.com/Kushal9889/kushal-portfolio-v2) |
 | **1.7 s** median latency, **32 of 32** passed | live agent, 32 test questions, October 2026 | [live agent](https://kushal-portfolio-223.netlify.app) |
 | **16 evals x 5 runs** | eval suite that gates every portfolio release | `npm run test:evals` in the repo |
-| **14** tools | LangGraph agent for a consulting client | work, private repository |
+| **56% to 93%** tool-calling accuracy | AI document assistant for a consulting client | work, private repository |
 | **91.4%** vs 88.2% | transformer + GNN vs transformer alone | [IEEE paper](https://doi.org/10.1109/ICAICCIT64383.2024.10912101) |
 
 <picture>
@@ -82,12 +82,12 @@ AI Solution Engineer at **Boston University's Questrom Consulting Lab**, with tw
 Built an agent harness for a client's Claude Code setup: hooks that supply the right context, block unsafe writes and git commands, and keep agents away from secrets. On the same client's field service platform (Django REST Framework, PostgreSQL, React), built the recurring-schedule engine, which creates one job per date with no duplicates and keeps staff edits; the import of old records, with a dry run, a log of every row and undo per batch; and role-based access control on every API endpoint, denying by default.
 
 **Boston University, Questrom Consulting Lab** · Research Assistant (AI Engineer), May 2026 to August 2026
-Raised tool-calling accuracy from 56% to 93% on a client's AI document assistant on Azure, and worked with the client from requirements to deployment, demoing features along the way. It is a LangGraph agent exposing **14 tools** for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, LLM-as-a-Judge evaluation for hallucination rate, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph.
+Evaluated the output responses and raised tool-calling accuracy from 56% to 93% on a client's AI document assistant on Azure, and worked with the client from requirements to deployment, demoing features along the way. It is a LangGraph agent for document question answering, comparison and template-driven generation. Hybrid retrieval with LLM query rewriting and Cohere re-ranking, PII redaction guardrails, and a Cosmos DB Gremlin knowledge graph.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg">
-  <img alt="Enterprise document agent pipeline: question, query rewrite, hybrid retrieval, Cohere re-rank, LangGraph agent with 14 tools, PII guardrails, cited answer over FastAPI SSE" src="assets/architecture-light.svg" width="100%">
+  <img alt="Enterprise document agent pipeline: question, query rewrite, hybrid retrieval, Cohere re-rank, LangGraph agent, PII guardrails, cited answer over FastAPI SSE" src="assets/architecture-light.svg" width="100%">
 </picture>
 
 **Boston University** · Graduate Teaching Assistant, MET CS 664 Artificial Intelligence (about 40 graduate students), September 2026 to December 2026
@@ -171,7 +171,7 @@ mindmap
   root((Kushal))
     Agents
       LangGraph
-      14-tool enterprise agent
+      Tool calling
       MCP
       Claude Code harness
     Retrieval
@@ -179,7 +179,6 @@ mindmap
       Cohere re-rank
       pgvector
     Evaluation
-      LLM-as-a-judge
       16 evals x 5 runs
       P@1 0.86 and MRR 0.93
     Backend
